@@ -21,5 +21,5 @@ async function open_(pw){await load();
   if(!document.getElementById("rm")||document.getElementById("rm").checked)localStorage.setItem("hpw",pw);document.open();document.write(t);document.close()}
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();document.getElementById("err").textContent="解開中…";
   try{await open_(document.getElementById("us").value.trim()+":"+document.getElementById("pw").value.trim())}catch(x){document.getElementById("err").textContent="帳號或密碼不對"}};
-const s=localStorage.getItem("hpw");if(s)open_(s).catch(()=>localStorage.removeItem("hpw"));
+const s=localStorage.getItem("hpw");async function auto(n){try{await open_(s)}catch(x){if(n<5)setTimeout(()=>auto(n+1),4000);else document.getElementById("err").textContent="網站正在更新，請稍後重新整理"}}if(s){document.getElementById("err").textContent="自動登入中…";auto(0)}
 </script></body></html>
